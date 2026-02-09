@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Análise: Universal Health Coverage</title>
+    <style>
+        /* --- Configurações  --- */
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #34495E;
+            --accent-info: #1ABC9C;
+            --accent-pain: #E74C3C;
+            --accent-need: #3498DB;
+            --accent-quest: #F1C40F;
+            --bg-color: #ECF0F1;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; opacity: 0.9; font-weight: 300; }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+            border-left: 5px solid transparent;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        h2 { margin-bottom: 20px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+
+        /* --- Seções Específicas --- */
+        .technical-grid, .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Info Técnica */
+        .card-info { border-left-color: var(--accent-info); }
+        .card-info h2 { color: var(--accent-info); }
+        ul.columns-list { list-style: none; }
+        ul.columns-list li {
+            background: #E8F8F5; margin: 5px 0; padding: 8px 12px;
+            border-radius: 6px; font-size: 0.9rem; color: #16A085; font-family: monospace;
+        }
+
+        /* Dores e Necessidades */
+        .card-pain { border-left-color: var(--accent-pain); background-color: #FDEDEC; }
+        .card-pain h2 { color: var(--accent-pain); }
+        .card-pain ul li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .card-pain ul li::before { content: "✖"; color: var(--accent-pain); position: absolute; left: 0; font-weight: bold; }
+
+        .card-need { border-left-color: var(--accent-need); background-color: #EBF5FB; }
+        .card-need h2 { color: var(--accent-need); }
+        .card-need ul li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .card-need ul li::before { content: "✔"; color: var(--accent-need); position: absolute; left: 0; font-weight: bold; }
+
+        /* Perguntas de Negócio */
+        .card-quest { border-left-color: var(--accent-quest); background: #FEF9E7; }
+        .card-quest h2 { color: #D4AC0D; }
+        .questions-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 15px; }
+        
+        .question-item {
+            background: white; padding: 20px; border-radius: 8px; border: 1px solid #F9E79F;
+        }
+        .question-text { font-weight: 600; color: #7F8C8D; margin-bottom: 10px; }
+        .answer-box {
+            background-color: #FCF3CF; padding: 10px; border-radius: 5px;
+            font-size: 0.95rem; color: #7D6608; border-left: 3px solid #F1C40F;
+        }
+
+        /* Visualização */
+        .viz-container { text-align: center; margin-top: 20px; }
+        .viz-container img {
+            max-width: 100%; height: auto; border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: 1px solid #ddd;
+        }
+        .placeholder-text { color: #95a5a6; font-style: italic; padding: 20px; border: 2px dashed #bdc3c7; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .questions-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Análise de Cobertura Universal de Saúde</h1>
+        <p>Panorama global de acesso, equidade e proteção financeira</p>
+    </header>
+
+    <div class="container">
+
+        <div class="technical-grid">
+            <div class="card card-info">
+                <h2>📊 O que é a Base de Dados?</h2>
+                <p>Dados estatísticos globais monitorados pela OMS e Banco Mundial sobre a <strong>Cobertura Universal de Saúde (UHC)</strong>. O dataset foca em duas dimensões principais: o acesso aos serviços essenciais de saúde e a proteção financeira das famílias contra gastos excessivos.</p>
+            </div>
+
+            <div class="card card-info">
+                <h2>💾 Colunas Disponíveis</h2>
+                <ul class="columns-list">
+                    <li>Country_or_Region (País/Região)</li>
+                    <li>Year (Ano da Coleta)</li>
+                    <li>Indicator (Métrica: Índice UHC, Gastos, etc.)</li>
+                    <li>Value (Valor Numérico) & Unit (Unidade)</li>
+                    <li>Urbanization (Total, Urbano, Rural)</li>
+                    <li>Income_Quintile (Divisão por Renda: Q1 a Q5)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="analysis-grid">
+            <div class="card card-pain">
+                <h2>⚠️ Dores (Pains)</h2>
+                <ul>
+                    <li><strong>Desigualdade Econômica:</strong> Os dados mostram que os quintis de renda mais baixos (Q1) sofrem desproporcionalmente com a falta de acesso.</li>
+                    <li><strong>Vulnerabilidade Financeira:</strong> Famílias são empurradas para a pobreza devido a gastos catastróficos diretos com saúde ("out-of-pocket").</li>
+                    <li><strong>Disparidade Geográfica:</strong> Existe uma lacuna significativa de cobertura e proteção entre zonas urbanas e rurais.</li>
+                    <li><strong>Falta de Dados Granulares:</strong> Em alguns países, a falta de medição contínua impede a ação rápida.</li>
+                </ul>
+            </div>
+
+            <div class="card card-need">
+                <h2>🎯 Necessidades (Needs)</h2>
+                <ul>
+                    <li><strong>Monitoramento de Equidade:</strong> Ir além da média nacional e medir se os mais pobres estão sendo protegidos.</li>
+                    <li><strong>Políticas de Proteção Financeira:</strong> Reduzir o pagamento direto no ato do serviço para evitar o empobrecimento.</li>
+                    <li><strong>Focalização de Recursos:</strong> Priorizar investimentos públicos nas áreas rurais e populações vulneráveis.</li>
+                    <li><strong>Evolução Temporal:</strong> Acompanhar a tendência anual para verificar a eficácia das políticas de saúde implementadas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card card-quest">
+            <h2>💡 Perguntas de Negócio & Insights</h2>
+            <div class="questions-list">
+                <div class="question-item">
+                    <div class="question-text">1. A cobertura de saúde (Índice UHC) está evoluindo positivamente?</div>
+                    <div class="answer-box">
+                        <strong></strong> Sim. A análise temporal mostra uma tendência consistente de alta na média global do índice ao longo dos anos, indicando progresso nas políticas de saúde.
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">2. Qual faixa de renda sofre mais dificuldades financeiras?</div>
+                    <div class="answer-box">
+                        <strong></strong> O Quintil 1 (Q1 - Mais Pobres) e o Quintil 2. Os dados de "Financial Hardship" revelam que a carga de pagamentos diretos afeta severamente quem tem menor capacidade de pagamento.
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">3. Existe diferença significativa entre áreas urbanas e rurais?</div>
+                    <div class="answer-box">
+                        <strong></strong> Sim. A segmentação "Urbanization" demonstra que áreas rurais possuem índices de cobertura sistematicamente menores e maior vulnerabilidade a gastos catastróficos.
+                    </div>
+                </div>
+                <div class="question-item">
+                    <div class="question-text">4. A proteção financeira é igualitária?</div>
+                    <div class="answer-box">
+                        <strong></strong> Não. Apesar da melhora no acesso (serviços), a proteção financeira não avançou na mesma velocidade, com muitas famílias ainda empobrecendo ao pagar por saúde.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
